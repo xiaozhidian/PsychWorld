@@ -165,8 +165,16 @@ router.post('/books/batch', authenticateToken, requireAdmin, upload.array('files
 // 删除上传的文件
 router.delete('/books/:filename', authenticateToken, requireAdmin, (req, res) => {
   const { filename } = req.params;
-  const filePath = path.join(BOOKS_DIR, filename);
-  const epubPath = path.join(EPUB_DIR, filename.replace(path.extname(filename), '.epub'));
+  // 防止路径遍历攻击
+  const safeFilename = path.basename(filename);
+  const filePath = path.join(BOOKS_DIR, safeFilename);
+  const epubPath = path.join(EPUB_DIR, safeFilename.replace(path.extname(safeFilename), '.epub'));
+
+  // 确保解析后的路径仍在允许的目录内
+  if (!filePath.startsWith(BOOKS_DIR) || !epubPath.startsWith(EPUB_DIR)) {
+    errorResponse(res, '非法的文件路径', 400);
+    return;
+  }
 
   try {
     if (fs.existsSync(filePath)) {

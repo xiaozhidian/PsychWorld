@@ -7,7 +7,7 @@ export function setDatabaseType(type: 'sqlite' | 'mysql'): void {
 }
 
 export function getDatabaseType(): 'sqlite' | 'mysql' {
-  const envType = process.env.DB_TYPE || config.nodeEnv === 'production' ? 'mysql' : 'sqlite';
+  const envType = process.env.DB_TYPE || (config.nodeEnv === 'production' ? 'mysql' : 'sqlite');
   return envType === 'mysql' ? 'mysql' : 'sqlite';
 }
 
