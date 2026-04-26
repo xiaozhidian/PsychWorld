@@ -1,0 +1,22 @@
+{
+  "name": "psychology-site-project",
+  "version": "1.0.0",
+  "description": "心理学天地 - 一键部署项目",
+  "scripts": {
+    "install:all": "npm run install:api && npm run install:frontend",
+    "install:api": "cd psychology-api && npm install",
+    "install:frontend": "cd psychology-site && npm install",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:frontend\"",
+    "dev:api": "cd psychology-api && npm run dev",
+    "dev:frontend": "cd psychology-site && npm run dev",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd psychology-site && npm run build",
+    "start": "cd psychology-api && npm start",
+    "db:init": "cd psychology-api && npm run db:init",
+    "db:seed": "cd psychology-api && npm run db:seed",
+    "setup": "npm run install:all && npm run db:init && npm run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
